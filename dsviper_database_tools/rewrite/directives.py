@@ -128,7 +128,7 @@ class TransformationDirectives:
         self.resized_fields.setdefault(struct_repr, {})[field] = ("vec", (size,), fill, on_shrink)
 
     def resize_mat_field(self, struct_repr, field, columns, rows, *, fill="identity", on_shrink="fail"):
-        # fill: "identity" (born-default: extend the diagonal with 1) | "zero" | a numeric
+        # fill: "identity" (extend the diagonal with 1, the rest 0) | "zero" | a numeric
         #       scalar. on_shrink: "fail" | "accept" (accept the dropped rows/columns).
         self.resized_fields.setdefault(struct_repr, {})[field] = ("mat", (columns, rows), fill, on_shrink)
 

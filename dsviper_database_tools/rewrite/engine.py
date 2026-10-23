@@ -789,16 +789,15 @@ class DefinitionsRewriter:
         tc, tr = tmt.columns(), tmt.rows()
         if sc > tc or sr > tr:                                    # any dimension shrinks → loss
             self._shrink_loss(on_shrink, site, f"{sc}×{sr}", f"{tc}×{tr}")
-        out = V.ValueMat(tt)                                      # inits to IDENTITY
-        for c in range(min(sc, tc)):                              # preserve the source block; new
-            for r in range(min(sr, tr)):                         # cells keep the identity default
-                out.set(c, r, svm.at(c, r, encoded=False))       # → 'identity' fill is free here
-        if fill != "identity":                                    # 'zero' / scalar: overwrite the
-            fv = 0 if fill == "zero" else _native(fill)          # cells outside the source block
-            for c in range(tc):
-                for r in range(tr):
-                    if c >= sc or r >= sr:
-                        out.set(c, r, fv)
+        out = V.ValueMat(tt)                                      # zeros from 1.2.30, the identity
+        for c in range(min(sc, tc)):                              # before: every new cell is set
+            for r in range(min(sr, tr)):                         # below, so either start serves
+                out.set(c, r, svm.at(c, r, encoded=False))       # preserve the source block
+        fv = 0 if fill in ("identity", "zero") else _native(fill)
+        for c in range(tc):                                       # the cells outside the block
+            for r in range(tr):
+                if c >= sc or r >= sr:
+                    out.set(c, r, 1 if fill == "identity" and c == r else fv)
         return out
 
     def _transpose(self, sv, tt):
