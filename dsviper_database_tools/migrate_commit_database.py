@@ -115,7 +115,7 @@ def _update_value(rewriter, op, tgt_att, path, terminal):
 
 def translate_opcode(op, am, rewriter, source_defs, ensure_blobs):
     """Re-issue one opcode (all verbs except XArray_Insert, which is paired — see
-    `_replay_opcodes`) onto the target AttachmentMutating, transformed. Each verb that ADDS
+    `_replay_opcodes`) onto the target CommitAttachmentMutating, transformed. Each verb that ADDS
     a value (set/update/union) streams its referenced blobs into the target first
     (`ensure_blobs`) — a document cannot be persisted referencing an absent blob, so
     blob-before-its-opcode is required; the subtract/remove verbs add no reference and need
