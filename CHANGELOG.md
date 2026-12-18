@@ -5,7 +5,8 @@
 - **`resize_mat_field` with `fill="identity"` extends the diagonal again.** It relied on a new
   mat starting as the identity, which dsviper 1.2.30 changed to zeros: the grown diagonal came
   out 0. The fill is now written cell by cell, so either runtime gives the same matrix.
-- **Requires `dsviper >= 1.2.28`.** Two source-map spans were wrong before it: a documented
+- **Requires `dsviper >= 1.2.34`**, which loads a commit faster. The tool already needed 1.2.28:
+  two source-map spans were wrong before it. A documented
   field's type span started at its doc comment, so `retype_field` deleted the comment, and a
   `key<X>` occurrence's span started at the concept name, so `transform_type` rewrote
   `Customer>` and left `key<` in front. The tool compensated for neither; two tests now hold

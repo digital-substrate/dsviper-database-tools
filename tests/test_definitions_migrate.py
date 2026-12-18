@@ -8,7 +8,7 @@ target. The `runtimeId` is a structure fingerprint (field defaults included), so
 digest proves the patch faithful — that comparison is the assertion these tests rest on.
 
 The tool needs the parser's `DSMSourceMap` by-product (`dsviper >= 1.2.6`), and the spans it
-edits at are exact from `dsviper >= 1.2.28`, the shipped floor. Every test still live-probes
+edits at are exact from `dsviper >= 1.2.28`, below the shipped floor. Every test still live-probes
 the installed binding and skips cleanly where the source-map surface is absent.
 """
 

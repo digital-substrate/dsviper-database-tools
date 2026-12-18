@@ -1,5 +1,6 @@
 # Runtime dependency for dsviper-database-tools.
 
-# dsviper runtime + Python binding. >= 1.2.28 for the DSM source-map spans that
-# definitions_migrate edits at: a documented field's type, and a key<X> occurrence.
-dsviper>=1.2.28,<2
+# dsviper runtime + Python binding. >= 1.2.34, which loads a commit faster;
+# definitions_migrate needs 1.2.28 for the DSM source-map spans it edits at: a documented
+# field's type, and a key<X> occurrence.
+dsviper>=1.2.34,<2
